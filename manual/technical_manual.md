@@ -33,15 +33,15 @@ This scheme is valid for all five sections (Fig. 5 of the reference paper).
 
 ## 2. Hardware
 
-| Subsystem     | Component                  | Notes                                  |
-| ------------- | -------------------------- | -------------------------------------- |
-| Controller    | Arduino Due (A000062)      | 84 MHz 32-bit ARM SAM3X                |
-| GNSS          | u-blox NEO-7M module       | With battery (leap-second retention)   |
-| Antenna       | Active GNSS, SMA           | External socket; indoor electronics    |
-| Display       | 20-LED bar (2 × LTA-1000G) | 5 digits × 4 LEDs                      |
-| Current limit | 20 × 1 kΩ 0805             | One resistor per LED                   |
-| Interconnect  | Custom PCB shield          | Replaces protoboard; KiCad, rev v2.1.0 |
-| Power         | 5 V USB or 12 V            |                                        |
+| Subsystem     | Component                                           | Notes                                  |
+| ------------- | --------------------------------------------------- | -------------------------------------- |
+| Controller    | Arduino Due (A000062)                               | 84 MHz 32-bit ARM SAM3X                |
+| GNSS          | u-blox NEO-7M module                                | With battery (leap-second retention)   |
+| Antenna       | Active GPS L1 patch, 1575.42 ±3 MHz, 28 dB LNA, SMA | Outdoor rated antenna                  |
+| Display       | 20-LED bar (2 × LTA-1000G)                          | 5 digits × 4 LEDs                      |
+| Current limit | 20 × 1 kΩ 0805                                      | One resistor per LED                   |
+| Interconnect  | Custom PCB shield                                   | Replaces protoboard; KiCad, rev v2.1.0 |
+| Power         | 5 V USB or 12 V                                     |                                        |
 
 > Note: An Arduino Mega (16 MHz 8-bit) is insufficient for 0.1 ms resolution; the Arduino Due is required.
 
