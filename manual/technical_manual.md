@@ -33,15 +33,17 @@ This scheme is valid for all five sections (Fig. 5 of the reference paper).
 
 ## 2. Hardware
 
-| Subsystem     | Component                         | Notes                                                                                         |
-| ------------- | --------------------------------- | --------------------------------------------------------------------------------------------- |
-| Controller    | Arduino Due (A000062)             | 84 MHz 32-bit ARM SAM3X; an Arduino Mega (16 MHz 8-bit) is insufficient for 0.1 ms resolution |
-| GNSS          | u-blox NEO-7M module              | Must have battery backup for leap-second retention; ≥ NEO-7M version required                 |
-| Antenna       | Active GNSS, SMA                  | External antenna socket allows indoor placement of electronics                                |
-| Display       | 20-LED bar (2 × LiteOn LTA-1000G) | 5 digits × 4 LEDs                                                                             |
-| Current limit | 20 × 1 kΩ 0805 resistors          | One per LED                                                                                   |
-| Interconnect  | Custom PCB shield                 | Replaces protoboard; KiCad source and gerbers supplied (rev v2.1.0)                           |
-| Power         | 5 V USB or 12 V                   |                                                                                               |
+| Subsystem     | Component                  | Notes                                  |
+| ------------- | -------------------------- | -------------------------------------- |
+| Controller    | Arduino Due (A000062)      | 84 MHz 32-bit ARM SAM3X                |
+| GNSS          | u-blox NEO-7M module       | With battery (leap-second retention)   |
+| Antenna       | Active GNSS, SMA           | External socket; indoor electronics    |
+| Display       | 20-LED bar (2 × LTA-1000G) | 5 digits × 4 LEDs                      |
+| Current limit | 20 × 1 kΩ 0805             | One resistor per LED                   |
+| Interconnect  | Custom PCB shield          | Replaces protoboard; KiCad, rev v2.1.0 |
+| Power         | 5 V USB or 12 V            |                                        |
+
+> Note: An Arduino Mega (16 MHz 8-bit) is insufficient for 0.1 ms resolution; the Arduino Due is required.
 
 ### Electrical connections
 
@@ -144,8 +146,19 @@ during normal operation):
 
 ## 7. References
 
+All design files — schematics, PCB layouts, gerbers, BOM, firmware source, and 3D-printed mechanical parts — are
+available in the project repository:
+
+https://github.com/bluthen/exposure_timing
+
+Source paper:
+
 - K. Kamiński, C. Weber, A. Marciniak, M. Żołnowski, M. Gędek, "Reaching sub-millisecond accuracy in stellar
-  occultations and artificial satellites tracking," Jan 2023. arXiv:2301.06378.
-- Firmware: `hardware/firmware/NEXTA/NEXTA.ino` (CC BY-SA 4.0).
-- PCB design files: `hardware/pcb/` (KiCad source, gerbers, BOM).
-- 3D-printed stand and case: `hardware/nexta_case/`, `hardware/3d_stand/`.
+  occultations and artificial satellites tracking," Jan 2023. https://arxiv.org/abs/2301.06378
+
+Design files (GitHub repository, branch main):
+
+- Firmware source (CC BY-SA 4.0): https://github.com/bluthen/exposure_timing/blob/main/hardware/firmware/NEXTA/NEXTA.ino
+- PCB design files (KiCad source, gerbers, BOM): https://github.com/bluthen/exposure_timing/tree/main/hardware/pcb
+- 3D-printed case: https://github.com/bluthen/exposure_timing/tree/main/hardware/nexta_case
+- 3D-printed stand: https://github.com/bluthen/exposure_timing/tree/main/hardware/3d_stand

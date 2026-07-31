@@ -70,4 +70,6 @@ This version uses a custom PCB shield in place of hand-wired protoboard, improvi
 ## Reference
 
 K. Kamiński, C. Weber, A. Marciniak, M. Żołnowski, M. Gędek, "Reaching sub-millisecond accuracy in stellar occultations
-and artificial satellites tracking," Jan 2023. arXiv:2301.06378.
+and artificial satellites tracking," Jan 2023. https://arxiv.org/abs/2301.06378
+
+Schematics, BOM, firmware, and design files: https://github.com/bluthen/exposure_timing
