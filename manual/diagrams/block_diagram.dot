@@ -1,0 +1,19 @@
+digraph NEXTA {
+    rankdir=LR;
+    bgcolor="white";
+    node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#eef3ff", color="#3a5a9e", penwidth=1.4];
+    edge [fontname="Helvetica", fontsize=9, color="#444444"];
+
+    ant [label="GNSS Antenna\n(SMA, active)", fillcolor="#f7f7f7"];
+    gnss [label="u-blox NEO-7M\nGNSS Module\n(PP10S, UTC)", fillcolor="#e3f1e3", color="#2e7d32"];
+    due [label="Arduino Due\n84 MHz 32-bit ARM\n(firmware NEXTA.ino)", fillcolor="#eef3ff", color="#3a5a9e"];
+    shield [label="Custom PCB Shield\n(1 kΩ x20, headers)", fillcolor="#fff7e6", color="#b8860b"];
+    led [label="20-LED Bar Display\n5 UTC digits\n1 s -> 0.1 ms", fillcolor="#fde9ec", color="#b71c1c"];
+    cam [label="Camera Under Test\n(FITS timestamp)", fillcolor="#f2f2f2", color="#555555"];
+
+    ant   -> gnss [label=" RF "];
+    gnss  -> due  [label=" Serial1 (RX1/TX1)\n PP10S -> D3\n 3.3 V "];
+    due   -> shield [label=" D22..D41 "];
+    shield -> led  [label=" 1 kΩ / LED "];
+    led  -> cam [style=dashed, label=" imaged (optical) ", dir=none];
+}
